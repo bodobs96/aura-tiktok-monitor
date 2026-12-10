@@ -18,11 +18,13 @@ RETRY_DELAY_SECONDS = 5
 
 async def check_channel(name, username):
     """
-    Controlla lo stato LIVE con tentativi ripetuti.
-    True = LIVE, False = OFFLINE confermato dalla libreria,
-    None = controllo non riuscito (errore/timeout).
+    Esegue tutti e 3 i controlli.
+    LIVE/OFFLINE viene assegnato solo con almeno 2 risposte concordi.
+    None indica che non è stato possibile ottenere una maggioranza.
     """
-    last_error = None
+    true_count = 0
+    false_count = 0
+    errors = []
 
     for attempt in range(1, MAX_ATTEMPTS + 1):
         client = TikTokLiveClient(unique_id=f"@{username}")
@@ -39,30 +41,37 @@ async def check_channel(name, username):
             )
 
             if live is True:
-                return {"username": username, "live": True}
-
-            if live is False:
-                # Ritenta anche in caso di False: alcune risposte TikTok
-                # possono essere temporanee o non aggiornate.
-                if attempt < MAX_ATTEMPTS:
-                    await asyncio.sleep(RETRY_DELAY_SECONDS)
-                    continue
-                return {"username": username, "live": False}
-
-            last_error = f"Risposta inattesa: {live!r}"
+                true_count += 1
+            elif live is False:
+                false_count += 1
+            else:
+                errors.append(f"Risposta inattesa: {live!r}")
 
         except asyncio.TimeoutError:
-            last_error = f"Timeout dopo {CHECK_TIMEOUT_SECONDS} secondi"
-            print(f"[{name}] tentativo {attempt}/{MAX_ATTEMPTS}: {last_error}")
+            error = f"Timeout dopo {CHECK_TIMEOUT_SECONDS} secondi"
+            errors.append(error)
+            print(f"[{name}] tentativo {attempt}/{MAX_ATTEMPTS}: {error}")
         except Exception as error:
-            last_error = f"{type(error).__name__}: {error}"
-            print(f"[{name}] tentativo {attempt}/{MAX_ATTEMPTS}: {last_error}")
+            message = f"{type(error).__name__}: {error}"
+            errors.append(message)
+            print(f"[{name}] tentativo {attempt}/{MAX_ATTEMPTS}: {message}")
 
         if attempt < MAX_ATTEMPTS:
             await asyncio.sleep(RETRY_DELAY_SECONDS)
 
-    print(f"[{name}] controllo non riuscito: {last_error}")
-    return {"username": username, "live": None, "error": last_error}
+    print(
+        f"[{name}] riepilogo: LIVE={true_count}, "
+        f"OFFLINE={false_count}, errori={len(errors)}"
+    )
+
+    if true_count >= 2:
+        return {"username": username, "live": True}
+
+    if false_count >= 2:
+        return {"username": username, "live": False}
+
+    reason = "; ".join(errors) if errors else "Nessuna maggioranza nei 3 controlli"
+    return {"username": username, "live": None, "error": reason}
 
 
 async def main():
@@ -85,4 +94,5 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
 
