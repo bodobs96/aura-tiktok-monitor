@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T19:30:38.406065+00:00",
+  "updated_at": "2026-12-10T20:14:32.824893+00:00",
   "platform": "tiktok",
   "channels": {
     "RAZZ": {
@@ -12,11 +12,11 @@
     },
     "ITSFLAM": {
       "username": "itsflam",
-      "live": true
+      "live": false
     },
     "KETCH": {
       "username": "ketch.wz",
-      "live": false
+      "live": true
     }
   }
 }
