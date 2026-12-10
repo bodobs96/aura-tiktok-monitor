@@ -1,0 +1,22 @@
+{
+  "updated_at": "2026-12-10T18:39:27.081581+00:00",
+  "platform": "tiktok",
+  "channels": {
+    "RAZZ": {
+      "username": "mikeytv00",
+      "live": true
+    },
+    "PEPPE": {
+      "username": "zafiracod",
+      "live": false
+    },
+    "ITSFLAM": {
+      "username": "itsflam",
+      "live": false
+    },
+    "KETCH": {
+      "username": "ketch.wz",
+      "live": false
+    }
+  }
+}
