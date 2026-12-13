@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T01:11:32.816430+00:00",
+  "updated_at": "2026-12-13T01:17:01.836082+00:00",
   "platform": "tiktok",
   "channels": {
     "RAZZ": {
@@ -8,7 +8,8 @@
     },
     "PEPPE": {
       "username": "zafiracod",
-      "live": false
+      "live": null,
+      "error": "ConnectTimeout: ; ConnectTimeout: "
     },
     "ITSFLAM": {
       "username": "itsflam",
