@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T13:31:47.291523+00:00",
+  "updated_at": "2026-12-14T13:36:22.462846+00:00",
   "platform": "tiktok",
   "channels": {
     "RAZZ": {
@@ -12,13 +12,11 @@
     },
     "ITSFLAM": {
       "username": "itsflam",
-      "live": null,
-      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+      "live": false
     },
     "KETCH": {
       "username": "ketch.wz",
-      "live": null,
-      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+      "live": false
     }
   }
 }
