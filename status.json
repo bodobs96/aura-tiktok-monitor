@@ -1,10 +1,11 @@
 {
-  "updated_at": "2026-12-20T20:36:33.300332+00:00",
+  "updated_at": "2026-12-20T20:41:52.131258+00:00",
   "platform": "tiktok",
   "channels": {
     "RAZZ": {
       "username": "mikeytv00",
-      "live": false
+      "live": null,
+      "error": "ConnectTimeout: ; ConnectTimeout: "
     },
     "PEPPE": {
       "username": "zafiracod",
