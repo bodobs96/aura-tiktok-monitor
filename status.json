@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T03:16:42.481876+00:00",
+  "updated_at": "2026-12-24T03:21:44.490449+00:00",
   "platform": "tiktok",
   "channels": {
     "RAZZ": {
@@ -8,7 +8,8 @@
     },
     "PEPPE": {
       "username": "zafiracod",
-      "live": false
+      "live": null,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     },
     "ITSFLAM": {
       "username": "itsflam",
