@@ -1,22 +1,26 @@
 {
-  "updated_at": "2026-12-25T12:21:37.391009+00:00",
+  "updated_at": "2026-12-25T12:26:45.106690+00:00",
   "platform": "tiktok",
   "channels": {
     "RAZZ": {
       "username": "mikeytv00",
-      "live": false
+      "live": null,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     },
     "PEPPE": {
       "username": "zafiracod",
-      "live": false
+      "live": null,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     },
     "ITSFLAM": {
       "username": "itsflam",
-      "live": false
+      "live": null,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     },
     "KETCH": {
       "username": "ketch.wz",
-      "live": false
+      "live": null,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     }
   }
 }
