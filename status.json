@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T14:41:34.672094+00:00",
+  "updated_at": "2027-01-02T14:46:55.817028+00:00",
   "platform": "tiktok",
   "channels": {
     "RAZZ": {
@@ -16,7 +16,8 @@
     },
     "KETCH": {
       "username": "ketch.wz",
-      "live": false
+      "live": null,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0); JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     }
   }
 }
